@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pressure 2025 - First Year Engineering Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --panel: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.15);
+      --text: #f0f4ff;
+      --muted: #b8c5ff;
+      --accent: #8b5cf6;
+      --accent-2: #00e5ff;
+      --good: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --shadow: 0 15px 35px rgba(0,0,0,0.4);
+      --glow: 0 0 20px rgba(139,92,246,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: 
+        radial-gradient(1400px 800px at 15% 10%, #1a1a2e 0%, transparent 70%),
+        radial-gradient(1200px 600px at 85% 20%, #16213e 0%, transparent 70%),
+        radial-gradient(1000px 800px at 10% 90%, #2d1b69 0%, transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(15px);
+      background: rgba(10, 10, 15, 0.8);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    
+    .header-wrap { 
+      display: flex; align-items: center; justify-content: space-between; 
+      padding: 16px 0; flex-wrap: wrap; gap: 15px;
+    }
+    
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand .logo { 
+      width: 45px; height: 45px; display: grid; place-items: center; 
+      background: linear-gradient(135deg, #8b5cf6, #00e5ff); 
+      border-radius: 12px; box-shadow: var(--glow); font-size: 20px;
+    }
+    .brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+    .brand p { color: var(--muted); font-size: 13px; }
+    
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a { 
+      color: var(--text); text-decoration: none; padding: 8px 16px; 
+      border-radius: 10px; opacity: 0.85; transition: all 0.3s; font-weight: 500;
+    }
+    .nav a:hover { opacity: 1; background: var(--panel); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero { padding: 100px 0 60px; position: relative; }
+    .hero-inner { 
+      display: grid; grid-template-columns: 1.2fr 0.8fr; 
+      gap: 50px; align-items: center; 
+    }
+    .hero-copy h2 { font-size: 48px; font-weight: 900; margin-bottom: 20px; }
+    .hero-copy p { font-size: 20px; color: var(--muted); margin-bottom: 30px; }
+    
+    .gradient { 
+      background: linear-gradient(135deg, #ffffff, #a78bfa 40%, #22d3ee 80%); 
+      -webkit-background-clip: text; background-clip: text; color: transparent; 
+    }
+    
+    .cta-row { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 30px; }
+    
+    .event-info { display: flex; flex-direction: column; gap: 12px; }
+    .info-item { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+    .info-label { font-weight: 600; }
+    .highlight { color: var(--accent-2); font-weight: 700; }
+    .status-open { color: var(--good); font-weight: 700; }
+    
+    .blink { animation: blink 2s infinite; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.5; } }
+    
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+    /* Hero Art */
+    .hero-art { position: relative; min-height: 300px; }
+    .blob { 
+      position: absolute; filter: blur(30px); opacity: 0.6; border-radius: 50%; 
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob.b1 { width: 180px; height: 180px; background: #8b5cf6; top: 10%; left: 5%; }
+    .blob.b2 { width: 220px; height: 220px; background: #00e5ff; bottom: 10%; right: 5%; animation-delay: 1s; }
+    .blob.b3 { width: 140px; height: 140px; background: #f472b6; top: 50%; right: 40%; animation-delay: 0.5s; }
+    
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+    
+    .floating-card { 
+      position: absolute; right: 10%; bottom: 0; 
+      transform: translateY(0); transition: transform 0.4s; 
+    }
+    .floating-card:hover { transform: translateY(-10px); }
+    .floating-card .pin { 
+      width: 12px; height: 12px; background: #fbbf24; border-radius: 50%; 
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%); 
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.2); 
+    }
+
+    /* Cards */
+    .glass { 
+      background: var(--panel); border: 1px solid var(--border); 
+      box-shadow: var(--shadow); backdrop-filter: blur(10px); 
+    }
+    
+    .card { padding: 25px; border-radius: 18px; position: relative; }
+    .stats { display: flex; gap: 20px; margin-top: 15px; }
+    .stat { text-align: center; }
+    .stat-number { font-size: 24px; font-weight: 900; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    .section { padding: 80px 0; }
+    .section.alt { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); }
+    .section-head { text-align: center; margin-bottom: 50px; }
+    .section-title { font-size: 40px; font-weight: 900; margin-bottom: 15px; }
+    .section-sub { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* About */
+    .about-content { max-width: 900px; margin: 0 auto; }
+    .lead { font-size: 20px; line-height: 1.7; margin-bottom: 40px; text-align: center; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 50px; }
+    .feature { text-align: center; padding: 20px; }
+    .feature-icon { font-size: 40px; margin-bottom: 15px; }
+    .feature h4 { margin-bottom: 10px; font-weight: 700; }
+    .feature p { color: var(--muted); }
+
+    .why-join { 
+      background: var(--panel); border: 1px solid var(--border); 
+      border-radius: 20px; padding: 30px; margin-top: 40px; 
+    }
+    .why-join h3 { margin-bottom: 20px; text-align: center; }
+    .benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .benefit { 
+      padding: 15px; background: rgba(255,255,255,0.05); 
+      border-radius: 10px; font-weight: 500; 
+    }
+
+    /* Events */
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .hang-card { position: relative; padding-top: 20px; }
+    .hang-card .string { 
+      position: absolute; width: 3px; height: 30px; 
+      background: rgba(255,255,255,0.2); top: 0; left: 50%; transform: translateX(-50%); 
+    }
+    .hang-card .pin { 
+      width: 12px; height: 12px; background: #fff; border-radius: 50%; 
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%); 
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.2); 
+    }
+    
+    .card-emoji { font-size: 40px; margin-bottom: 15px; }
+    .card h3 { margin-bottom: 15px; font-weight: 700; }
+    .card p { color: var(--muted); margin-bottom: 20px; }
+    
+    .event-details { margin-bottom: 20px; }
+    .detail { 
+      color: var(--muted); font-size: 14px; margin-bottom: 8px; 
+      padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.1); 
+    }
+    
+    .excitement-meter { margin-top: 15px; }
+    .meter-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .meter { 
+      height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; 
+    }
+    .meter-fill { 
+      height: 100%; background: linear-gradient(90deg, var(--good), var(--warning)); 
+      border-radius: 3px; transition: width 2s ease; 
+    }
+
+    /* Schedule */
+    .schedule-timeline { max-width: 700px; margin: 0 auto; }
+    .timeline-item { 
+      display: flex; gap: 25px; margin-bottom: 30px; padding-bottom: 30px; 
+      border-bottom: 1px solid var(--border); 
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .time { 
+      font-weight: 800; font-size: 20px; min-width: 100px; 
+      color: var(--accent); background: var(--panel); 
+      padding: 10px 15px; border-radius: 10px; text-align: center; 
+    }
+    .event-info h4 { margin-bottom: 8px; font-weight: 700; }
+    .event-info p { color: var(--muted); margin-bottom: 10px; }
+    .venue { font-size: 14px; color: var(--accent-2); font-weight: 600; }
+
+    /* Prizes */
+    .prize-highlight { display: flex; justify-content: center; margin-bottom: 40px; }
+    .main-prize { 
+      padding: 40px; border-radius: 20px; text-align: center; 
+      max-width: 400px; border: 2px solid var(--accent); 
+      box-shadow: 0 0 30px rgba(139,92,246,0.4); 
+    }
+    .main-prize .prize-icon { font-size: 60px; margin-bottom: 20px; }
+    .main-prize h3 { margin-bottom: 15px; font-weight: 700; font-size: 24px; }
+    .main-prize .prize-value { 
+      font-size: 48px; font-weight: 900; color: var(--accent); 
+      margin-bottom: 15px; text-shadow: 0 0 20px rgba(139,92,246,0.5);
+    }
+    .main-prize p { color: var(--muted); font-size: 16px; }
+    
+    .rewards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+    .reward-card { padding: 25px; border-radius: 18px; text-align: center; }
+    .reward-icon { font-size: 40px; margin-bottom: 15px; }
+    .reward-card h4 { margin-bottom: 10px; font-weight: 700; }
+    .reward-card p { color: var(--muted); }
+
+    .bonus-section { 
+      background: var(--panel); border-radius: 20px; padding: 30px; 
+      text-align: center; 
+    }
+    .bonus-section h3 { margin-bottom: 20px; }
+    .bonus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .bonus-item { 
+      padding: 15px; background: rgba(255,255,255,0.05); 
+      border-radius: 10px; font-weight: 600; 
+    }
+
+    /* Registration */
+    .registration-stats { 
+      display: flex; justify-content: center; gap: 30px; margin-bottom: 40px; 
+    }
+    .stat-card { 
+      background: var(--panel); border: 1px solid var(--border); 
+      border-radius: 15px; padding: 20px; text-align: center; min-width: 120px; 
+    }
+    .stat-card .stat-number { 
+      font-size: 32px; font-weight: 900; color: var(--accent); 
+      margin-bottom: 5px; 
+    }
+    .stat-card .stat-label { color: var(--muted); font-size: 14px; }
+
+    .registration-form { max-width: 800px; margin: 0 auto; }
+    .form { padding: 30px; border-radius: 20px; }
+    .form-header { text-align: center; margin-bottom: 30px; }
+    .form-header h3 { font-size: 24px; margin-bottom: 10px; }
+    .form-header p { color: var(--muted); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label { margin-bottom: 8px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea { 
+      padding: 12px 15px; border: 1px solid var(--border); 
+      background: rgba(255,255,255,0.05); color: var(--text); 
+      border-radius: 10px; font-size: 16px; 
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); 
+    }
+    .form-group small { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+    .checkbox-group { display: flex; gap: 20px; flex-wrap: wrap; }
+    .checkbox { 
+      display: flex; align-items: center; gap: 8px; cursor: pointer; 
+      padding: 10px 15px; background: rgba(255,255,255,0.05); 
+      border-radius: 10px; transition: all 0.3s; 
+    }
+    .checkbox:hover { background: rgba(255,255,255,0.1); }
+    .checkbox input { width: auto; margin: 0; }
+
+    .team-section { 
+      background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.3); 
+      border-radius: 15px; padding: 20px; margin-top: 15px; 
+    }
+    .team-inputs { display: grid; gap: 10px; margin-top: 10px; }
+    .team-inputs input { 
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(139,92,246,0.4); 
+    }
+    .team-inputs input:focus { border-color: var(--accent); }
+
+    .form-actions { 
+      display: flex; gap: 15px; justify-content: center; 
+      margin-top: 30px; flex-wrap: wrap; 
+    }
+
+    /* Buttons */
+    .btn { 
+      appearance: none; border: 1px solid var(--border); 
+      background: rgba(255,255,255,0.1); color: var(--text); 
+      padding: 12px 20px; border-radius: 12px; cursor: pointer; 
+      font-weight: 600; transition: all 0.3s; text-decoration: none; 
+      display: inline-flex; align-items: center; justify-content: center; 
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { 
+      background: linear-gradient(135deg, #8b5cf6, #00e5ff); 
+      border: none; box-shadow: var(--glow); 
+    }
+    .btn.primary:hover { box-shadow: 0 0 30px rgba(139,92,246,0.5); }
+    .btn.ghost { background: transparent; }
+    .btn.large { padding: 15px 30px; font-size: 18px; }
+
+    /* Success Message */
+    .success-message { 
+      text-align: center; padding: 30px; 
+      background: rgba(34, 197, 94, 0.1); 
+      border: 2px solid rgba(34, 197, 94, 0.3); 
+      border-radius: 20px; margin-top: 30px; 
+    }
+    .success-icon { font-size: 60px; margin-bottom: 20px; }
+    .success-message h4 { margin-bottom: 15px; color: var(--good); font-size: 24px; }
+    .success-message p { margin-bottom: 20px; }
+    .next-steps { 
+      background: rgba(255,255,255,0.05); border-radius: 15px; 
+      padding: 20px; margin-top: 20px; 
+    }
+    .next-steps h5 { margin-bottom: 15px; }
+    .next-steps ul { text-align: left; max-width: 300px; margin: 0 auto; }
+    .next-steps li { margin-bottom: 8px; }
+
+    /* Footer */
+    .footer { 
+      border-top: 1px solid var(--border); padding: 40px 0 20px; 
+      background: rgba(255,255,255,0.02); 
+    }
+    .footer-content { 
+      display: grid; grid-template-columns: repeat(3, 1fr); 
+      gap: 30px; margin-bottom: 30px; 
+    }
+    .footer-section h4 { margin-bottom: 15px; font-weight: 700; }
+    .footer-section p, .footer-section a { 
+      color: var(--muted); text-decoration: none; 
+      display: block; margin-bottom: 8px; 
+    }
+    .footer-section a:hover { color: var(--text); }
+    .footer-bottom { 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding-top: 20px; border-top: 1px solid var(--border); 
+    }
+    .socials a { 
+      color: var(--text); text-decoration: none; margin-left: 15px; 
+      font-size: 20px; opacity: 0.7; 
+    }
+    .socials a:hover { opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .floating-card { position: static; margin-top: 20px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .rewards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-copy h2 { font-size: 36px; }
+      .hero-copy p { font-size: 18px; }
+      .features-grid, .card-grid, .rewards-grid, .bonus-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .checkbox-group { flex-direction: column; }
+      .timeline-item { flex-direction: column; gap: 10px; }
+      .time { min-width: auto; }
+      .registration-stats { flex-direction: column; align-items: center; }
+      .footer-content { grid-template-columns: 1fr; text-align: center; }
+      .footer-bottom { flex-direction: column; gap: 15px; }
+      .benefits { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .header-wrap { flex-direction: column; text-align: center; }
+      .nav { justify-content: center; }
+      .hero { padding: 60px 0 40px; }
+      .section { padding: 60px 0; }
+      .section-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-wrap">
+      <div class="brand" onclick="scrollToId('home')">
+        <div class="logo" onclick="handleLogoTap(); event.stopPropagation();">⚡</div>
+        <div class="title">
+          <h1>Pressure</h1>
+          <p>First Year Engineering Festival 2025</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#home" onclick="scrollToId('home')">Home</a>
+        <a href="#about" onclick="scrollToId('about')">About</a>
+        <a href="#events" onclick="scrollToId('events')">Events</a>
+        <a href="#prizes" onclick="scrollToId('prizes')">Prizes</a>
+        <a href="#register" onclick="scrollToId('register')">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h2>Welcome to <span class="gradient">Pressure</span> 2025</h2>
+        <p>🎓 The ultimate first-year engineering festival! Test your skills, make new friends, and win amazing prizes. Three exciting challenges designed specifically for freshers!</p>
+        <div class="cta-row">
+          <button class="btn primary pulse" onclick="scrollToId('register')">🚀 Register Now</button>
+          <button class="btn ghost" onclick="scrollToId('events')">🎯 View Events</button>
+        </div>
+        <div class="event-info">
+          <div class="info-item">
+            <span class="info-label">📅 Date:</span>
+            <span class="highlight">October 4, 2025</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">🎯 Target:</span>
+            <span class="highlight">First Year Engineering Students</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">💰 Prize Pool:</span>
+            <span class="status-open">₹6,000</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">🏆 Registration:</span>
+            <span class="status-open blink">Open Now!</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="floating-card">
+          <div class="pin"></div>
+          <div class="card glass">
+            <h3>🔥 Join the Fun!</h3>
+            <p>Compete, learn, and win big prizes!</p>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Events</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">₹6K</div>
+                <div class="stat-label">Prizes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🎓 About Pressure 2025</h2>
+        <p class="section-sub">The most exciting intra-college festival designed exclusively for first-year engineering students</p>
+      </div>
+      <div class="about-content">
+        <p class="lead">🚀 Pressure 2025 is your gateway to college life! Designed specifically for first-year engineering students across all departments, this festival combines fun, learning, and healthy competition. It's your chance to showcase your skills, meet fellow freshers, and kick-start your engineering journey with a bang!</p>
+        
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-icon">🧠</div>
+            <h4>Brain Power</h4>
+            <p>Test your knowledge and quick thinking abilities</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h4>Lightning Fast</h4>
+            <p>Quick reflexes and perfect timing challenges</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🤝</div>
+            <h4>Team Spirit</h4>
+            <p>Build friendships and work together to win</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🏆</div>
+            <h4>Big Rewards</h4>
+            <p>₹6,000 prize pool plus certificates and trophies</p>
+          </div>
+        </div>
+
+        <div class="why-join">
+          <h3>🌟 Why Join Pressure 2025?</h3>
+          <div class="benefits">
+            <div class="benefit">✨ Perfect ice-breaker for freshers</div>
+            <div class="benefit">🎯 Designed specifically for first-year students</div>
+            <div class="benefit">🏅 Win amazing prizes and recognition</div>
+            <div class="benefit">📚 Learn while having fun</div>
+            <div class="benefit">🤝 Network with students from all departments</div>
+            <div class="benefit">🎉 Create unforgettable college memories</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🎯 Event Challenges</h2>
+        <p class="section-sub">Three thrilling challenges designed to test different skills</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Quiz -->
+        <article class="hang-card">
+          <div class="string"></div>
+          <div class="pin"></div>
+          <div class="card glass">
+            <div class="card-emoji">🧠</div>
+            <h3>Knowledge Quiz</h3>
+            <p>🔥 Test your general knowledge, current affairs, and basic engineering concepts. Perfect for showcasing your academic prowess!</p>
+            <div class="event-details">
+              <div class="detail">📍 Venue: Main Auditorium</div>
+              <div class="detail">⏰ Time: 10:00 AM - 12:00 PM</div>
+              <div class="detail">👥 Mode: Team (2 members)</div>
+            </div>
+            <div class="excitement-meter">
+              <div class="meter-label">Excitement Level:</div>
+              <div class="meter">
+                <div class="meter-fill" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Channel Surfing -->
+        <article class="hang-card">
+          <div class="string"></div>
+          <div class="pin"></div>
+          <div class="card glass">
+            <div class="card-emoji">⚡</div>
+            <h3>Channel Surfing</h3>
+            <p>🎯 Lightning-fast reflexes meet perfect timing! Navigate through channels and hit your target. The ultimate test of concentration and speed!</p>
+            <div class="event-details">
+              <div class="detail">📍 Venue: Main Auditorium</div>
+              <div class="detail">⏰ Time: 1:00 PM - 3:00 PM</div>
+              <div class="detail">👥 Mode: Team (4 members)</div>
+            </div>
+            <div class="excitement-meter">
+              <div class="meter-label">Excitement Level:</div>
+              <div class="meter">
+                <div class="meter-fill" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Heads Up -->
+        <article class="hang-card">
+          <div class="string"></div>
+          <div class="pin"></div>
+          <div class="card glass">
+            <div class="card-emoji">🎭</div>
+            <h3>Heads Up Challenge</h3>
+            <p>🤝 Ultimate team bonding experience! Act, describe, and guess your way to victory. Communication skills and teamwork at its finest!</p>
+            <div class="event-details">
+              <div class="detail">📍 Venue: Main Auditorium</div>
+              <div class="detail">⏰ Time: 3:30 PM - 5:30 PM</div>
+              <div class="detail">👥 Mode: Team (2-4 members)</div>
+            </div>
+            <div class="excitement-meter">
+              <div class="meter-label">Excitement Level:</div>
+              <div class="meter">
+                <div class="meter-fill" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prizes -->
+  <section id="prizes" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🏆 Prizes & Rewards</h2>
+        <p class="section-sub">Total prize pool of ₹6,000 + certificates and trophies!</p>
+      </div>
+      
+      <div class="prize-highlight">
+        <div class="main-prize glass">
+          <div class="prize-icon">💰</div>
+          <h3>Total Prize Pool</h3>
+          <div class="prize-value">₹6,000</div>
+          <p>Cash prizes will be distributed among winners across all events</p>
+        </div>
+      </div>
+      
+      <div class="rewards-grid">
+        <div class="reward-card glass">
+          <div class="reward-icon">💰</div>
+          <h4>Winners</h4>
+          <p>Cash prizes distributed among top performers</p>
+        </div>
+        <div class="reward-card glass">
+          <div class="reward-icon">🎉</div>
+          <h4>Award Ceremony</h4>
+          <p>Grand celebration and recognition event</p>
+        </div>
+        <div class="reward-card glass">
+          <div class="reward-icon">🌟</div>
+          <h4>Special Recognition</h4>
+          <p>Outstanding performance acknowledgment</p>
+        </div>
+      </div>
+      
+      <div class="bonus-section">
+        <h3>🎊 Event Highlights</h3>
+        <div class="bonus-grid">
+          <div class="bonus-item">🎤 Award Ceremony</div>
+          <div class="bonus-item">📸 Photo Sessions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section id="register" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🚀 Register Now</h2>
+        <p class="section-sub">Join Pressure 2025 - The ultimate first-year engineering festival!</p>
+      </div>
+      
+      <div class="registration-stats">
+        <div class="stat-card">
+          <div class="stat-number" id="registration-count">0</div>
+          <div class="stat-label">Registrations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹6K</div>
+          <div class="stat-label">Prize Pool</div>
+        </div>
+      </div>
+
+      <div class="registration-form">
+        <form id="registrationForm" class="form glass">
+          <div class="form-header">
+            <h3>🎯 Join the Adventure!</h3>
+            <p>Fill out the form below to secure your spot in Pressure 2025</p>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="your.email@college.edu">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label for="rollno">Roll Number *</label>
+              <input type="text" id="rollno" name="rollno" required placeholder="Your college roll number">
+            </div>
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="CSE">Computer Science Engineering</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="EEE">Electrical & Electronics</option>
+                <option value="MECH">Mechanical Engineering</option>
+                <option value="CIVIL">Civil Engineering</option>
+                <option value="IT">Information Technology</option>
+                <option value="CHEM">Chemical Engineering</option>
+                <option value="AERO">Aeronautical Engineering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="section">Section *</label>
+              <input type="text" id="section" name="section" required placeholder="A / B / C">
+            </div>
+            
+            <div class="form-group full-width">
+              <label>Select Events (Multiple allowed) *</label>
+              <div class="checkbox-group">
+                <label class="checkbox">
+                  <input type="checkbox" name="events" value="quiz" onchange="toggleTeamInputs()">
+                  <span>🧠 Knowledge Quiz (2 members)</span>
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="events" value="channel" onchange="toggleTeamInputs()">
+                  <span>⚡ Channel Surfing (4 members)</span>
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="events" value="headsup" onchange="toggleTeamInputs()">
+                  <span>🎭 Heads Up Challenge (4 members)</span>
+                </label>
+              </div>
+            </div>
+            
+            <!-- Quiz Team Members -->
+            <div id="quiz-team-section" class="form-group full-width team-section" style="display: none;">
+              <label>Quiz Team Members (2 members including you) *</label>
+              <div class="team-inputs">
+                <input type="text" name="quiz_member1" placeholder="Your name (Team Leader)" required>
+                <input type="text" name="quiz_member2" placeholder="Team Member 2 name" required>
+              </div>
+              <small>Enter the names of both team members for Quiz</small>
+            </div>
+            
+            <!-- Channel Surfing Team Members -->
+            <div id="channel-team-section" class="form-group full-width team-section" style="display: none;">
+              <label>Channel Surfing Team Members (4 members including you) *</label>
+              <div class="team-inputs">
+                <input type="text" name="channel_member1" placeholder="Your name (Team Leader)" required>
+                <input type="text" name="channel_member2" placeholder="Team Member 2 name" required>
+                <input type="text" name="channel_member3" placeholder="Team Member 3 name" required>
+                <input type="text" name="channel_member4" placeholder="Team Member 4 name" required>
+              </div>
+              <small>Enter the names of all 4 team members for Channel Surfing</small>
+            </div>
+            
+            <!-- Heads Up Team Members -->
+            <div id="headsup-team-section" class="form-group full-width team-section" style="display: none;">
+              <label>Heads Up Team Members (4 members including you) *</label>
+              <div class="team-inputs">
+                <input type="text" name="headsup_member1" placeholder="Your name (Team Leader)" required>
+                <input type="text" name="headsup_member2" placeholder="Team Member 2 name" required>
+                <input type="text" name="headsup_member3" placeholder="Team Member 3 name" required>
+                <input type="text" name="headsup_member4" placeholder="Team Member 4 name" required>
+              </div>
+              <small>Enter the names of all 4 team members for Heads Up Challenge</small>
+            </div>
+            
+            <div class="form-group full-width">
+              <label for="motivation">Why do you want to join Pressure 2025? *</label>
+              <textarea id="motivation" name="motivation" required placeholder="Tell us what excites you about this event!" rows="3"></textarea>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn primary large pulse">🚀 Register for Pressure 2025</button>
+            <button type="reset" class="btn ghost">🔄 Clear Form</button>
+          </div>
+        </form>
+        
+        <div id="registration-success" class="success-message hidden">
+          <div class="success-icon">🎉</div>
+          <h4>Registration Successful!</h4>
+          <p>Welcome to Pressure 2025! You're all set for the most exciting first-year engineering festival. Check your email for confirmation details.</p>
+          <div class="next-steps">
+            <h5>What's Next?</h5>
+            <ul>
+              <li>📧 Check your email for confirmation</li>
+              <li>📅 Mark October 4, 2025 on your calendar</li>
+              <li>🎯 Prepare for the challenges</li>
+              <li>🤝 Form teams for Heads Up if selected</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Pressure 2025</h4>
+          <p>The ultimate first-year engineering festival</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="#events">Events</a>
+          <a href="#prizes">Prizes</a>
+          <a href="#register">Register</a>
+          <a href="#" onclick="openMobileAdmin()" style="color: #6b7280; font-size: 12px;">Admin</a>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>📧 jayanthi@apec.edu.in</p>
+          <p>📱 +91 98855 87194</p>
+          <p>📱 +91 93441 79064</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Pressure Festival - First Year Engineering</div>
+        <div class="socials">
+          <a href="#" aria-label="instagram">📷</a>
+          <a href="#" aria-label="twitter">🐦</a>
+          <a href="#" aria-label="youtube">▶️</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Utilities
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // Smooth scrolling
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Supabase Configuration
+    const SUPABASE_URL = 'https://jfyipujgbnovumlmhmby.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpmeWlwdWpnYm5vdnVtbG1obWJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzNDE3MTEsImV4cCI6MjA3MzkxNzcxMX0.w8afBPXl0TTwgdoON9o1jwtnGXdWse-N6cJnP_YuLkM';
+    
+    // Registration Storage (Local fallback)
+    const REGISTRATION_KEY = 'pressure_2025_registrations';
+    
+    function getRegistrations() {
+      try {
+        return JSON.parse(localStorage.getItem(REGISTRATION_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    // Save registration to Supabase
+    async function saveToSupabase(data) {
+      try {
+        console.log('🔄 Attempting to save to Supabase...', data);
+        
+        const payload = {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          roll_no: data.rollno,
+          department: data.department,
+          section: data.section,
+          events: data.events,
+          quiz_team: data.quizTeam,
+          channel_team: data.channelTeam,
+          headsup_team: data.headsupTeam,
+          motivation: data.motivation,
+          created_at: new Date().toISOString()
+        };
+        
+        console.log('📤 Payload being sent:', payload);
+
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/registrations`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        console.log('📡 Response status:', response.status);
+        console.log('📡 Response headers:', Object.fromEntries(response.headers.entries()));
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('❌ Supabase error response:', errorText);
+          throw new Error(`Supabase error: ${response.status} - ${errorText}`);
+        }
+        
+        console.log('✅ Registration saved to Supabase successfully');
+        return true;
+      } catch (error) {
+        console.error('❌ Supabase save failed:', error);
+        console.error('❌ Error details:', error.message);
+        return false;
+      }
+    }
+
+    // Async version for better error handling
+    async function saveRegistrationAsync(data) {
+      try {
+        // First, try to save to Supabase
+        const supabaseSuccess = await saveToSupabase(data);
+        
+        // Always save to localStorage as backup
+        const registrations = getRegistrations();
+        const registrationData = {
+          ...data,
+          id: Date.now(),
+          timestamp: new Date().toISOString()
+        };
+        registrations.push(registrationData);
+        localStorage.setItem(REGISTRATION_KEY, JSON.stringify(registrations));
+        updateRegistrationCount();
+        
+        if (supabaseSuccess) {
+          console.log('🎯 Registration saved to both Supabase and localStorage');
+          return true;
+        } else {
+          console.log('💾 Registration saved to localStorage only (Supabase failed)');
+          return true; // Still consider it successful since we have local backup
+        }
+      } catch (error) {
+        console.error('❌ Registration save failed completely:', error);
+        return false;
+      }
+    }
+
+    // Legacy function for backward compatibility
+    function saveRegistration(data) {
+      saveRegistrationAsync(data);
+    }
+
+    function updateRegistrationCount() {
+      const count = getRegistrations().length;
+      const countEl = $('#registration-count');
+      if (countEl) {
+        countEl.textContent = count;
+        // Add animation
+        countEl.style.transform = 'scale(1.2)';
+        setTimeout(() => countEl.style.transform = 'scale(1)', 200);
+      }
+    }
+
+    // Toggle team input sections based on selected events
+    function toggleTeamInputs() {
+      const quizChecked = document.querySelector('input[value="quiz"]').checked;
+      const channelChecked = document.querySelector('input[value="channel"]').checked;
+      const headsupChecked = document.querySelector('input[value="headsup"]').checked;
+      
+      const quizSection = $('#quiz-team-section');
+      const channelSection = $('#channel-team-section');
+      const headsupSection = $('#headsup-team-section');
+      
+      // Show/hide sections based on selections
+      quizSection.style.display = quizChecked ? 'block' : 'none';
+      channelSection.style.display = channelChecked ? 'block' : 'none';
+      headsupSection.style.display = headsupChecked ? 'block' : 'none';
+      
+      // Update required attribute for team member inputs
+      const quizInputs = quizSection.querySelectorAll('input');
+      const channelInputs = channelSection.querySelectorAll('input');
+      const headsupInputs = headsupSection.querySelectorAll('input');
+      
+      quizInputs.forEach(input => input.required = quizChecked);
+      channelInputs.forEach(input => input.required = channelChecked);
+      headsupInputs.forEach(input => input.required = headsupChecked);
+    }
+
+    // Form validation
+    function validateForm(formData) {
+      const errors = [];
+      
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const phone = formData.get('phone');
+      const rollno = formData.get('rollno');
+      const department = formData.get('department');
+      const section = formData.get('section');
+      const motivation = formData.get('motivation');
+      const events = formData.getAll('events');
+      
+      if (!name || !name.trim()) errors.push('Name is required');
+      if (!email || !email.trim()) errors.push('Email is required');
+      if (!phone || !phone.trim()) errors.push('Phone is required');
+      if (!rollno || !rollno.trim()) errors.push('Roll number is required');
+      if (!department) errors.push('Department is required');
+      if (!section || !section.trim()) errors.push('Section is required');
+      if (!motivation || !motivation.trim()) errors.push('Motivation is required');
+      if (events.length === 0) errors.push('Please select at least one event');
+      
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email && !emailRegex.test(email)) {
+        errors.push('Please enter a valid email address');
+      }
+      
+      // Phone validation
+      const phoneRegex = /^[\d\s\+\-\(\)]{10,}$/;
+      if (phone && !phoneRegex.test(phone)) {
+        errors.push('Please enter a valid phone number');
+      }
+      
+      // Validate team members for selected events
+      if (events.includes('quiz')) {
+        const quizMember1 = formData.get('quiz_member1');
+        const quizMember2 = formData.get('quiz_member2');
+        if (!quizMember1 || !quizMember1.trim() || !quizMember2 || !quizMember2.trim()) {
+          errors.push('Please enter both team member names for Quiz');
+        }
+      }
+      
+      if (events.includes('channel')) {
+        const channelMembers = [
+          formData.get('channel_member1'),
+          formData.get('channel_member2'),
+          formData.get('channel_member3'),
+          formData.get('channel_member4')
+        ];
+        if (channelMembers.some(member => !member || !member.trim())) {
+          errors.push('Please enter all 4 team member names for Channel Surfing');
+        }
+      }
+      
+      if (events.includes('headsup')) {
+        const headsupMembers = [
+          formData.get('headsup_member1'),
+          formData.get('headsup_member2'),
+          formData.get('headsup_member3'),
+          formData.get('headsup_member4')
+        ];
+        if (headsupMembers.some(member => !member || !member.trim())) {
+          errors.push('Please enter all 4 team member names for Heads Up Challenge');
+        }
+      }
+      
+      return errors;
+    }
+
+    // Handle form submission
+    function handleRegistration(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      
+      // Extract form data
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        rollno: formData.get('rollno'),
+        department: formData.get('department'),
+        section: formData.get('section'),
+        events: formData.getAll('events'),
+        motivation: formData.get('motivation'),
+        // Team data for each event
+        quizTeam: formData.getAll('events').includes('quiz') ? [
+          formData.get('quiz_member1'),
+          formData.get('quiz_member2')
+        ].filter(Boolean) : [],
+        channelTeam: formData.getAll('events').includes('channel') ? [
+          formData.get('channel_member1'),
+          formData.get('channel_member2'),
+          formData.get('channel_member3'),
+          formData.get('channel_member4')
+        ].filter(Boolean) : [],
+        headsupTeam: formData.getAll('events').includes('headsup') ? [
+          formData.get('headsup_member1'),
+          formData.get('headsup_member2'),
+          formData.get('headsup_member3'),
+          formData.get('headsup_member4')
+        ].filter(Boolean) : []
+      };
+      
+      // Validate form
+      const errors = validateForm(formData);
+      if (errors.length > 0) {
+        alert('Please fix the following errors:\n\n' + errors.join('\n'));
+        return;
+      }
+      
+      // Show loading state
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = '🚀 Registering...';
+      submitBtn.disabled = true;
+      
+      // Process registration
+      setTimeout(async () => {
+        try {
+          // Save registration (this will try Supabase first, then localStorage)
+          const success = await saveRegistrationAsync(data);
+          
+          if (success) {
+            // Show success message
+            form.classList.add('hidden');
+            $('#registration-success').classList.remove('hidden');
+            
+            // Scroll to success message
+            $('#registration-success').scrollIntoView({ behavior: 'smooth' });
+            
+            // Confetti effect
+            createConfetti();
+            
+            console.log('🎉 Registration completed successfully!');
+          } else {
+            throw new Error('Failed to save registration');
+          }
+          
+        } catch (error) {
+          console.error('Registration error:', error);
+          alert('Registration failed. Please try again. Check the console for details.');
+        } finally {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+      }, 1500);
+    }
+
+    // Confetti effect
+    function createConfetti() {
+      const colors = ['#8b5cf6', '#00e5ff', '#22c55e', '#f59e0b', '#ef4444', '#f472b6'];
+      const confettiCount = 50;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.cssText = `
+          position: fixed;
+          width: 10px;
+          height: 10px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          left: ${Math.random() * 100}vw;
+          top: -10px;
+          z-index: 1000;
+          pointer-events: none;
+          border-radius: 50%;
+        `;
+        
+        document.body.appendChild(confetti);
+        
+        // Animate confetti
+        const animation = confetti.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+        ], {
+          duration: Math.random() * 2000 + 1000,
+          easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        });
+        
+        animation.onfinish = () => confetti.remove();
+      }
+    }
+
+    // Fetch registrations from Supabase
+    async function fetchFromSupabase() {
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/registrations?select=*`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Supabase fetch error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log(`📊 Fetched ${data.length} registrations from Supabase`);
+        return data;
+      } catch (error) {
+        console.error('❌ Failed to fetch from Supabase:', error);
+        return [];
+      }
+    }
+
+    // Export registrations as CSV (Admin function)
+    async function exportRegistrationsCSV() {
+      // Try to get data from Supabase first, fallback to localStorage
+      let registrations = await fetchFromSupabase();
+      
+      if (registrations.length === 0) {
+        registrations = getRegistrations();
+      }
+      
+      if (registrations.length === 0) {
+        alert('No registrations to export.');
+        return;
+      }
+
+      const headers = ['ID', 'Name', 'Email', 'Phone', 'Roll No', 'Department', 'Section', 'Events', 'Quiz Team', 'Channel Team', 'Heads Up Team', 'Motivation', 'Timestamp'];
+      const csvContent = [
+        headers.join(','),
+        ...registrations.map(reg => [
+          reg.id || 'N/A',
+          `"${reg.name}"`,
+          `"${reg.email}"`,
+          `"${reg.phone}"`,
+          `"${reg.rollno || reg.roll_no || ''}"`,
+          `"${reg.department}"`,
+          `"${reg.section}"`,
+          `"${Array.isArray(reg.events) ? reg.events.join('; ') : reg.events || ''}"`,
+          `"${Array.isArray(reg.quizTeam || reg.quiz_team) ? (reg.quizTeam || reg.quiz_team).join(', ') : ''}"`,
+          `"${Array.isArray(reg.channelTeam || reg.channel_team) ? (reg.channelTeam || reg.channel_team).join(', ') : ''}"`,
+          `"${Array.isArray(reg.headsupTeam || reg.headsup_team) ? (reg.headsupTeam || reg.headsup_team).join(', ') : ''}"`,
+          `"${(reg.motivation || '').replace(/"/g, '""')}"`,
+          `"${reg.timestamp || reg.created_at || ''}"`
+        ].join(','))
+      ].join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pressure_2025_registrations_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Admin Configuration
+    const ADMIN_PASSWORD = '2025';
+    let isAdminAuthenticated = false;
+    let tapCount = 0;
+    let tapTimer = null;
+
+    // Admin authentication
+    function authenticateAdmin() {
+      const password = prompt('🔐 Enter Admin Password:');
+      if (password === ADMIN_PASSWORD) {
+        isAdminAuthenticated = true;
+        return true;
+      } else if (password !== null) {
+        alert('❌ Incorrect password!');
+      }
+      return false;
+    }
+
+    // Mobile admin access function
+    function openMobileAdmin() {
+      if (!isAdminAuthenticated) {
+        if (!authenticateAdmin()) {
+          return;
+        }
+      }
+      
+      const panel = document.getElementById('admin-panel');
+      if (panel) {
+        panel.style.display = 'block';
+        updateAdminPanelContent();
+      }
+    }
+
+    // Secret tap gesture for mobile admin (tap logo 7 times quickly)
+    function handleLogoTap() {
+      tapCount++;
+      
+      if (tapTimer) {
+        clearTimeout(tapTimer);
+      }
+      
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 2000);
+      
+      if (tapCount >= 7) {
+        tapCount = 0;
+        openMobileAdmin();
+      }
+    }
+
+    // Admin panel
+    async function createAdminPanel() {
+      const adminPanel = document.createElement('div');
+      adminPanel.id = 'admin-panel';
+      adminPanel.style.cssText = `
+        position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000;
+        background: rgba(0,0,0,0.95); color: white; padding: 20px;
+        border-radius: 15px; font-size: 14px; display: none;
+        border: 2px solid rgba(139,92,246,0.5);
+        backdrop-filter: blur(15px); width: 90%; max-width: 400px; max-height: 85vh;
+        overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      `;
+      
+      await updateAdminPanelContent();
+      document.body.appendChild(adminPanel);
+      
+      // Show admin panel with Ctrl+Shift+A (with password)
+      document.addEventListener('keydown', async (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+          e.preventDefault();
+          
+          if (!isAdminAuthenticated) {
+            if (!authenticateAdmin()) {
+              return;
+            }
+          }
+          
+          const panel = document.getElementById('admin-panel');
+          panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+          
+          if (panel.style.display === 'block') {
+            await updateAdminPanelContent();
+          }
+        }
+      });
+    }
+
+    // Update admin panel content
+    async function updateAdminPanelContent() {
+      const adminPanel = document.getElementById('admin-panel');
+      if (!adminPanel) return;
+
+      const localRegistrations = getRegistrations();
+      const supabaseRegistrations = await fetchFromSupabase();
+      
+      adminPanel.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+          <h4 style="margin: 0; color: #8b5cf6;">🔧 Admin Dashboard</h4>
+          <button onclick="document.getElementById('admin-panel').style.display='none'" style="background: #ef4444; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">✕</button>
+        </div>
+        
+        <div style="background: rgba(139,92,246,0.1); border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+          <h5 style="margin: 0 0 10px 0; color: #a78bfa;">📊 Registration Statistics</h5>
+          <p style="margin: 5px 0;">📱 Local Backup: <strong style="color: #22c55e;">${localRegistrations.length}</strong></p>
+          <p style="margin: 5px 0;">☁️ Supabase Database: <strong style="color: #00e5ff;" id="supabase-count">${supabaseRegistrations.length}</strong></p>
+          <p style="margin: 5px 0;">🔄 Last Updated: <strong>${new Date().toLocaleTimeString()}</strong></p>
+        </div>
+        
+        <div style="background: rgba(34,197,94,0.1); border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+          <h5 style="margin: 0 0 10px 0; color: #4ade80;">📋 Recent Registrations</h5>
+          <div id="recent-registrations" style="max-height: 200px; overflow-y: auto;">
+            ${await getRecentRegistrationsHTML(supabaseRegistrations.slice(-5))}
+          </div>
+        </div>
+        
+        <div style="display: grid; gap: 8px;">
+          <button onclick="exportRegistrationsCSV()" style="padding: 12px; background: #8b5cf6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">📊 Export All Data (CSV)</button>
+          <button onclick="refreshAdminData()" style="padding: 12px; background: #22c55e; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">🔄 Refresh Data</button>
+          <button onclick="viewAllRegistrations()" style="padding: 12px; background: #f59e0b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">👥 View All Registrations</button>
+          <button onclick="logoutAdmin()" style="padding: 12px; background: #ef4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">🚪 Logout</button>
+        </div>
+      `;
+    }
+
+    // Get recent registrations HTML
+    async function getRecentRegistrationsHTML(registrations) {
+      if (registrations.length === 0) {
+        return '<p style="color: #9ca3af; font-style: italic;">No recent registrations</p>';
+      }
+      
+      return registrations.map(reg => `
+        <div style="background: rgba(255,255,255,0.05); border-radius: 6px; padding: 10px; margin-bottom: 8px;">
+          <div style="font-weight: 600; color: #fff;">${reg.name}</div>
+          <div style="font-size: 12px; color: #9ca3af;">${reg.email} • ${reg.department}</div>
+          <div style="font-size: 11px; color: #6b7280;">Events: ${Array.isArray(reg.events) ? reg.events.join(', ') : reg.events}</div>
+        </div>
+      `).join('');
+    }
+
+    // View all registrations in a modal
+    async function viewAllRegistrations() {
+      const registrations = await fetchFromSupabase();
+      
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000;
+        background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(5px);
+      `;
+      
+      modal.innerHTML = `
+        <div style="background: #1a1a2e; border-radius: 15px; padding: 20px; max-width: 90%; max-height: 80%; overflow: auto; border: 2px solid #8b5cf6;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="color: #8b5cf6; margin: 0;">👥 All Registrations (${registrations.length})</h3>
+            <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: #ef4444; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">✕</button>
+          </div>
+          <div style="overflow-x: auto;">
+            ${generateRegistrationsTable(registrations)}
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+    }
+
+    // Generate registrations table
+    function generateRegistrationsTable(registrations) {
+      if (registrations.length === 0) {
+        return '<p style="color: #9ca3af;">No registrations found.</p>';
+      }
+      
+      return `
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; color: white;">
+          <thead>
+            <tr style="background: rgba(139,92,246,0.2);">
+              <th style="padding: 8px; border: 1px solid #374151;">Name</th>
+              <th style="padding: 8px; border: 1px solid #374151;">Email</th>
+              <th style="padding: 8px; border: 1px solid #374151;">Roll No</th>
+              <th style="padding: 8px; border: 1px solid #374151;">Department</th>
+              <th style="padding: 8px; border: 1px solid #374151;">Events</th>
+              <th style="padding: 8px; border: 1px solid #374151;">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${registrations.map(reg => `
+              <tr style="border-bottom: 1px solid #374151;">
+                <td style="padding: 8px; border: 1px solid #374151;">${reg.name}</td>
+                <td style="padding: 8px; border: 1px solid #374151;">${reg.email}</td>
+                <td style="padding: 8px; border: 1px solid #374151;">${reg.roll_no || reg.rollno || ''}</td>
+                <td style="padding: 8px; border: 1px solid #374151;">${reg.department}</td>
+                <td style="padding: 8px; border: 1px solid #374151;">${Array.isArray(reg.events) ? reg.events.join(', ') : reg.events}</td>
+                <td style="padding: 8px; border: 1px solid #374151;">${new Date(reg.created_at || reg.timestamp).toLocaleDateString()}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Logout admin
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      document.getElementById('admin-panel').style.display = 'none';
+      alert('🚪 Logged out successfully!');
+    }
+
+    // Refresh admin panel data
+    async function refreshAdminData() {
+      await updateAdminPanelContent();
+    }
+
+    // Animate elements on scroll
+    function animateOnScroll() {
+      const elements = $$('.card, .prize-card, .timeline-item, .feature');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      elements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+    }
+
+    // Excitement meter animation
+    function animateExcitementMeters() {
+      const meters = $$('.meter-fill');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const meter = entry.target;
+            const width = meter.style.width;
+            meter.style.width = '0%';
+            setTimeout(() => {
+              meter.style.width = width;
+            }, 200);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      meters.forEach(meter => observer.observe(meter));
+    }
+
+    // Add floating particles
+    function createFloatingParticles() {
+      const particleCount = 20;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.style.cssText = `
+          position: fixed;
+          width: 4px;
+          height: 4px;
+          background: rgba(139, 92, 246, 0.3);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 1;
+        `;
+        
+        document.body.appendChild(particle);
+        
+        // Random position
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = Math.random() * 100 + 'vh';
+        
+        // Animate particle
+        const animation = particle.animate([
+          { transform: 'translateY(0px) translateX(0px)', opacity: 0.3 },
+          { transform: `translateY(-${Math.random() * 100 + 50}px) translateX(${Math.random() * 100 - 50}px)`, opacity: 0 }
+        ], {
+          duration: Math.random() * 3000 + 2000,
+          iterations: Infinity,
+          direction: 'alternate'
+        });
+      }
+    }
+
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set up form handler
+      const form = $('#registrationForm');
+      if (form) {
+        form.addEventListener('submit', handleRegistration);
+      }
+      
+      // Update registration count
+      updateRegistrationCount();
+      
+      // Create admin panel
+      createAdminPanel();
+      
+      // Animate elements
+      animateOnScroll();
+      animateExcitementMeters();
+      
+      // Create floating particles
+      createFloatingParticles();
+      
+      // Add some interactive effects
+      $$('.btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          btn.style.transform = 'translateY(-3px) scale(1.02)';
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translateY(0) scale(1)';
+        });
+      });
+      
+      // Add click effects to cards
+      $$('.card, .prize-card').forEach(card => {
+        card.addEventListener('click', () => {
+          card.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            card.style.transform = 'scale(1)';
+          }, 150);
+        });
+      });
+      
+      console.log('🚀 Pressure 2025 - First Year Engineering Festival');
+      console.log('💡 Press Ctrl+Shift+A for admin panel');
+      console.log('🎯 Registration system ready!');
+    });
+
+    // Make functions globally available
+    window.scrollToId = scrollToId;
+    window.exportRegistrationsCSV = exportRegistrationsCSV;
+    window.toggleTeamInputs = toggleTeamInputs;
+    window.refreshAdminData = refreshAdminData;
+    window.viewAllRegistrations = viewAllRegistrations;
+    window.logoutAdmin = logoutAdmin;
+    window.openMobileAdmin = openMobileAdmin;
+    window.handleLogoTap = handleLogoTap;
+  </script>
+</body>
+</html>
